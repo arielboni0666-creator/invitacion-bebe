@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5f8">
+  <title>Revelación de género</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+<!-- ESTRELLAS DECORATIVAS -->
+
+<div class="decor" aria-hidden="true">
+  <i>✧</i>
+  <i>✦</i>
+  <i>✧</i>
+  <i>✦</i>
+  <i>✧</i>
+  <i>✦</i>
+  <i>✧</i>
+  <i>✦</i>
+</div>
+
+<main class="shell">
+
+  <!-- PANTALLA 1: ESCÁNER DE HUELLA -->
+
+  <section class="panel" id="scanScreen">
+
+    <div class="eyebrow">
+      ✦ UNA DULCE SORPRESA ✦
+    </div>
+
+    <div class="small-crown">♕</div>
+
+    <h1>
+      Un pequeño secreto<br>
+      <em>está por llegar</em>
+    </h1>
+
+    <p class="intro">
+      Escanea tu huella para desbloquear la invitación.
+    </p>
+
+    <button type="button" class="scanner" id="scanner"
+      aria-label="Mantén presionado para desbloquear">
+
+      <svg class="fingerprint" viewBox="0 0 120 140" fill="none">
+
+        <g stroke="currentColor"
+           stroke-width="3.1"
+           stroke-linecap="round">
+
+          <path d="M13 61C12 29 31 11 59 11s49 20 49 49
+          M7 42C18 9 42 3 61 3s43 11 52 39
+          M23 75C14 42 34 21 59 21s42 19 39 48c-2 17 2 27 11 38
+          M13 80c5 13 5 25-2 36
+          M34 119c13-23-6-47-2-65 3-15 15-24 28-24 21 0 32 17 29 38-4 23 3 39 12 50
+          M23 126c14-24 1-39-1-53
+          M46 132c12-22 4-40-2-58-6-19 3-34 16-34 17 0 23 16 18 34-5 23 3 39 11 54
+          M58 135c9-19 5-33-1-50-7-19-7-33 4-34 10-1 13 10 9 25-5 23 2 40 9 57
+          M70 133c-5-11-8-23-7-37"/>
+
+        </g>
+
+      </svg>
+
+      <span class="scan-line"></span>
+      <span class="scan-check">✓</span>
+
+    </button>
+
+    <div class="progress" role="progressbar"
+      aria-label="Progreso del escaneo"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0">
+
+      <span id="progressFill"></span>
+
+    </div>
+
+    <p class="scan-status" id="scanStatus">0 %</p>
+
+    <p class="hint" id="scanHint">
+      Mantén tu dedo sobre la huella durante 3 segundos.
+    </p>
+
+    <p class="privacy">
+      Escaneo simbólico · No se recoge ninguna huella real.
+    </p>
+
+  </section>
+
+
+  <!-- PANTALLA 2: GLOBOS -->
+
+  <section class="panel" id="balloonScreen" hidden>
+
+    <div class="access-message">
+      ✓ ¡Acceso concedido!
+    </div>
+
+    <div class="eyebrow">
+      ✦ ELIGE TU EQUIPO ✦
+    </div>
+
+    <h1>
+      ¿Qué crees<br>
+      <em>que seré?</em>
+    </h1>
+
+    <p class="intro">
+      Escoge un globo y explótalo para abrir tu invitación.
+    </p>
+
+    <div class="balloon-pair">
+
+      <button type="button"
+              class="balloon-choice blue"
+              data-color="blue">
+
+        <span class="balloon-wrap">
+
+          <span class="balloon">
+            <span>♕</span>
+          </span>
+
+          <span class="string"></span>
+
+        </span>
+
+        <strong>Príncipe</strong>
+        <small>Team azul</small>
+
+      </button>
+
+      <button type="button"
+              class="balloon-choice pink"
+              data-color="pink">
+
+        <span class="balloon-wrap">
+
+          <span class="balloon">
+            <span>♡</span>
+          </span>
+
+          <span class="string"></span>
+
+        </span>
+
+        <strong>Princesa</strong>
+        <small>Team rosado</small>
+
+      </button>
+
+    </div>
+
+    <p class="hint" id="balloonHint">
+      Tu elección es solo una predicción.
+    </p>
+
+  </section>
+
+
+  <!-- PANTALLA 3: INVITACIÓN COMPLETA -->
+
+  <section class="invitation" id="inviteScreen" hidden>
+
+
+    <!-- MARCO PRINCIPAL -->
+
+    <div class="panel">
+
+      <div class="eyebrow">
+        ✦ ESTÁS INVITADO ✦
+      </div>
+
+      <div class="invite-art">
+        <span class="elephant">🐘</span>
+        <span class="crown">♕</span>
+        <span class="elephant">🐘</span>
+      </div>
+
+      <h1>
+        ¿Príncipe o<br>
+        <em>Princesa?</em>
+      </h1>
+
+      <div class="gold-rule">♡</div>
+
+      <p>Hola, familia y amigos:</p>
+
+      <p>
+        Hace meses vengo creciendo dentro de mi mami
+        y queremos compartir con ustedes un momento
+        muy especial. ❤️
+      </p>
+
+      <h2>¡La revelación de mi género!</h2>
+
+      <p>
+        Los invitamos a descubrir juntos
+        si seré un príncipe o una princesa.
+      </p>
+
+    </div>
+
+
+    <!-- FOTOGRAFÍA INDEPENDIENTE -->
+
+    <div class="photo-frame">
+
+      <div id="photoPlaceholder" class="photo-placeholder">
+        <span>♡</span>
+        <p>Nuestra dulce espera</p>
+        <small>Aquí irá nuestra fotografía</small>
+      </div>
+
+      <!-- CAMBIAR AQUÍ EL ENLACE DE LA FOTO -->
+
+      <img id="eventPhoto"
+     src="https://github.com/arielboni0666-creator/invitacion-bebe/raw/refs/heads/main/foto.jpg"
+     alt="Nuestra dulce espera"
+     hidden>
+
+    </div>
+
+
+    <!-- REPRODUCTOR ESTILO IPHONE -->
+
+    <div class="music-player">
+
+      <div class="music-heading">
+
+        <h3>Índigo</h3>
+
+        <p>Camilo, Evaluna Montaner</p>
+
+        <div class="equalizer" id="equalizer">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+      </div>
+
+      <!-- CAMBIAR AQUÍ EL ENLACE DE LA MÚSICA -->
+
+      <audio id="audioTrack" preload="metadata" loop>
+
+     <source src="https://github.com/arielboni0666-creator/invitacion-bebe/raw/refs/heads/main/indigo.mp3" type="audio/mpeg">
+
+      </audio>
+
+
+      <!-- BARRA DE PROGRESO -->
+
+      <div class="music-progress-row">
+
+        <span id="currentTime">0:00</span>
+
+        <input type="range"
+               id="musicProgress"
+               min="0"
+               max="100"
+               step="0.1"
+               value="0"
+               aria-label="Progreso de la música">
+
+        <span id="totalTime">−0:00</span>
+
+      </div>
+
+
+      <!-- BOTONES DE REPRODUCCIÓN -->
+
+      <div class="music-controls">
+
+        <button type="button" id="prevBtn"
+          aria-label="Retroceder 10 segundos">
+
+          <svg viewBox="0 0 40 30">
+            <path d="M20 3L2 15L20 27Z
+                     M38 3L20 15L38 27Z"/>
+          </svg>
+
+        </button>
+
+
+        <button type="button" id="playBtn"
+          aria-label="Reproducir">
+
+          <svg id="playIcon" viewBox="0 0 40 40">
+            <path d="M12 5L34 20L12 35Z"/>
+          </svg>
+
+          <svg id="pauseIcon" viewBox="0 0 40 40" hidden>
+            <rect x="9" y="5" width="8" height="30" rx="2"/>
+            <rect x="23" y="5" width="8" height="30" rx="2"/>
+          </svg>
+
+        </button>
+
+
+        <button type="button" id="nextBtn"
+          aria-label="Adelantar 10 segundos">
+
+          <svg viewBox="0 0 40 30">
+            <path d="M2 3L20 15L2 27Z
+                     M20 3L38 15L20 27Z"/>
+          </svg>
+
+        </button>
+
+      </div>
+
+      <p class="audio-status" id="audioStatus" hidden></p>
+
+    </div>
+
+
+    <p class="music-phrase">
+      El amor más bonito está por llegar...
+      ✨👶🏻🩷💙
+    </p>
+
+
+    <!-- FECHA Y HORA -->
+
+    <div class="panel details-panel">
+
+      <div class="eyebrow">
+        ✦ RESERVA ESTA FECHA ✦
+      </div>
+
+      <div class="date-box">
+
+        <span>SÁBADO · ENERO · 2027</span>
+
+        <strong>02</strong>
+
+        <span>Hora de llegada</span>
+
+        <b>7:00 p. m.</b>
+
+        <small>Hora de Nueva York</small>
+
+      </div>
+
+
+      <!-- UBICACIÓN -->
+
+      <div class="location">
+
+        <div class="location-icon">📍</div>
+
+        <div class="eyebrow">EL LUGAR</div>
+
+        <p>
+          206-30 45th Rd<br>
+          Bayside, NY 11361<br>
+          Estados Unidos
+        </p>
+
+        <a class="action"
+           href="https://www.google.com/maps/search/?api=1&amp;query=206-30%2045th%20Rd%2C%20Bayside%2C%20NY%2011361"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          📍 Ver ubicación
+
+        </a>
+
+      </div>
+
+
+      <!-- VESTIMENTA -->
+
+      <div class="dress">
+
+        <div class="dress-icon">🤍</div>
+
+        <div class="eyebrow">
+          CÓDIGO DE VESTIMENTA
+        </div>
+
+        <h2>Color blanco</h2>
+
+        <div class="clothes">👕 👗</div>
+
+      </div>
+
+
+      <!-- CUENTA REGRESIVA -->
+
+      <div class="countdown-box">
+
+        <div class="eyebrow" id="countTitle">
+          FALTA MUY POQUITO
+        </div>
+
+        <div class="countdown">
+
+          <div>
+            <strong id="days">00</strong>
+            <small>Días</small>
+          </div>
+
+          <div>
+            <strong id="hours">00</strong>
+            <small>Horas</small>
+          </div>
+
+          <div>
+            <strong id="minutes">00</strong>
+            <small>Min</small>
+          </div>
+
+          <div>
+            <strong id="seconds">00</strong>
+            <small>Seg</small>
+          </div>
+
+        </div>
+
+      </div>
+
+      <p class="closing">
+        ¡Los esperamos con mucho amor!
+      </p>
+
+      <p id="team" class="team"></p>
+
+      <button type="button" class="replay" id="replay">
+
+        ↻ Volver al inicio
+
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<div id="confetti" aria-hidden="true"></div>
+
+<noscript>
+  Activa JavaScript para abrir la invitación.
+</noscript>
+
+</body>
+</html>
